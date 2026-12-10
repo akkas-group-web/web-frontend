@@ -3,11 +3,12 @@ import { AppError } from "@/lib/errors/AppError";
 import { logger } from "@/lib/logger/logger";
 import type { UploadedContent } from "@/types/uploaded-content";
 import { GET_UPLOADED_CONTENTS_QUERY } from "../../wp/queries/uploaded-content";
+import { WP_CACHE_TAG } from "../../wp/client";
 
 const uploadedContentClient = new GraphQLClient(
   process.env.WP_GRAPHQL_ENDPOINT!,
   {
-    next: { revalidate: 0 },
+    next: { revalidate: 3600, tags: [WP_CACHE_TAG] },
   },
 );
 
